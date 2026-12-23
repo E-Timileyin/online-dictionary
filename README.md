@@ -3,7 +3,7 @@
 A friendly English dictionary. Search for a word to see what it means, hear how it sounds,
 and save the ones you like.
 
-**Live site:** _add link_
+**Live site:** https://online-dictionary-alpha.vercel.app
 
 ![Home page](screenshots/home.png)
 

@@ -32,10 +32,12 @@ async function lookup(word) {
     try {
       const response = await fetch(API_URL + encodeURIComponent(word), {
         signal: AbortSignal.timeout(TIMEOUT_MS),
+        headers: { accept: "application/json", "user-agent": "online-dictionary/1.0" },
       });
 
       if (response.status === 404) return { status: 404, body: { message: "No definitions found." } };
       if (response.ok) return { status: 200, body: await response.json() };
+      console.error(`Upstream answered ${response.status} for "${word}"`);
       if (attempt === ATTEMPTS) return { status: 502, body: { message: "The dictionary service failed." } };
     } catch (error) {
       if (attempt === ATTEMPTS) throw error;
